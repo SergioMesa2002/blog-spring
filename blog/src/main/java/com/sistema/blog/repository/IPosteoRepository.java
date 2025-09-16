@@ -1,10 +1,9 @@
 package com.sistema.blog.repository;
 
 import com.sistema.blog.model.Posteo;
-import java.util.List;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
 
-public interface IPosteoRepository {
-    List<Posteo> findAll();
-    Posteo findById(Long id);
-    void save(Posteo posteo);
+@Repository
+public interface IPosteoRepository extends JpaRepository<Posteo, Long> {
 }

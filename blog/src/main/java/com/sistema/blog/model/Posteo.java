@@ -1,43 +1,47 @@
 package com.sistema.blog.model;
 
+import jakarta.persistence.*;
+import java.util.List;
+
+@Entity
+@Table(name = "posteo")
 public class Posteo {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(nullable = false, length = 150)
     private String titulo;
-    private String autor;
 
-    // 🔹 Constructor vacío (necesario para Spring y JSON)
-    public Posteo() {
-    }
+    // 🔹 Relación con Author (muchos posts pueden ser de un autor)
+    @ManyToOne
+    @JoinColumn(name = "author_id", nullable = false)
+    private Author author;
 
-    // 🔹 Constructor con parámetros (para inicializar posteos rápido)
-    public Posteo(Long id, String titulo, String autor) {
+    // 🔹 Relación con Comment (un post puede tener muchos comentarios)
+    @OneToMany(mappedBy = "post", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Comment> comments;
+
+    // 🔹 Constructores
+    public Posteo() {}
+
+    public Posteo(Long id, String titulo, Author author) {
         this.id = id;
         this.titulo = titulo;
-        this.autor = autor;
+        this.author = author;
     }
 
-    // 🔹 Getters y Setters
-    public Long getId() {
-        return id;
-    }
+    // 🔹 Getters & Setters
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+    public String getTitulo() { return titulo; }
+    public void setTitulo(String titulo) { this.titulo = titulo; }
 
-    public String getTitulo() {
-        return titulo;
-    }
+    public Author getAuthor() { return author; }
+    public void setAuthor(Author author) { this.author = author; }
 
-    public void setTitulo(String titulo) {
-        this.titulo = titulo;
-    }
-
-    public String getAutor() {
-        return autor;
-    }
-
-    public void setAutor(String autor) {
-        this.autor = autor;
-    }
+    public List<Comment> getComments() { return comments; }
+    public void setComments(List<Comment> comments) { this.comments = comments; }
 }

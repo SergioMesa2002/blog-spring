@@ -5,29 +5,34 @@ import com.sistema.blog.repository.IPosteoRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class PosteoService implements IServicePosteo {
 
-    private final IPosteoRepository posteoRepository;
+    private final IPosteoRepository repo;
 
-    // Inyección por constructor
-    public PosteoService(IPosteoRepository posteoRepository) {
-        this.posteoRepository = posteoRepository;
+    public PosteoService(IPosteoRepository repo) {
+        this.repo = repo;
     }
 
     @Override
-    public List<Posteo> findAll() {
-        return posteoRepository.findAll();
+    public List<Posteo> listar() {
+        return repo.findAll();
     }
 
     @Override
-    public Posteo findById(Long id) {
-        return posteoRepository.findById(id);
+    public Optional<Posteo> buscarPorId(Long id) {
+        return repo.findById(id);
     }
 
     @Override
-    public void save(Posteo posteo) {
-        posteoRepository.save(posteo);
+    public Posteo guardar(Posteo posteo) {
+        return repo.save(posteo);
+    }
+
+    @Override
+    public void eliminar(Long id) {
+        repo.deleteById(id);
     }
 }

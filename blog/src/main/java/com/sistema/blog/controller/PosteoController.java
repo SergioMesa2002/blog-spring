@@ -7,31 +7,38 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/posteos")
+@RequestMapping("/api/posteos")
 public class PosteoController {
 
-    private final IServicePosteo posteoService;
+    private final IServicePosteo service;
 
-    public PosteoController(IServicePosteo posteoService) {
-        this.posteoService = posteoService;
+    public PosteoController(IServicePosteo service) {
+        this.service = service;
     }
 
-    // GET /posteos
     @GetMapping
-    public List<Posteo> getAllPosteos() {
-        return posteoService.findAll();
+    public List<Posteo> listar() {
+        return service.listar();
     }
 
-    // GET /posteos/{id}
     @GetMapping("/{id}")
-    public Posteo getPosteoById(@PathVariable Long id) {
-        return posteoService.findById(id);
+    public Posteo obtenerPorId(@PathVariable Long id) {
+        return service.buscarPorId(id).orElse(null);
     }
 
-    // POST /posteos/crear
-    @PostMapping("/crear")
-    public String crearPosteo(@RequestBody Posteo posteo) {
-        posteoService.save(posteo);
-        return "Posteo creado con éxito ✅";
+    @PostMapping
+    public Posteo crear(@RequestBody Posteo posteo) {
+        return service.guardar(posteo);
+    }
+
+    @PutMapping("/{id}")
+    public Posteo actualizar(@PathVariable Long id, @RequestBody Posteo posteo) {
+        posteo.setId(id);
+        return service.guardar(posteo);
+    }
+
+    @DeleteMapping("/{id}")
+    public void eliminar(@PathVariable Long id) {
+        service.eliminar(id);
     }
 }
